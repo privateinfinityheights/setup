@@ -1,0 +1,11 @@
+INFINITY HEIGHTS - SITE PRIVÉ
+
+Pages : Carnet (accueil) · Plan masse · Visites 3D des villas et de la réception
+
+Mise en ligne sur GitHub : tous les fichiers sont au même niveau (pas de dossier).
+1. Dépôt GitHub > "Add file" > "Upload files".
+2. Sélectionner TOUS les fichiers de ce dossier (Cmd + A) et les glisser, ou les choisir avec "choose your files".
+3. "Commit changes", puis Settings > Pages : branche "main", "/ (root)", Save.
+
+Mots de passe : un par personne. Pour retirer ou ajouter quelqu'un, demander une nouvelle version
+et remplacer tous les fichiers. Les photos d'inspiration restent à usage privé.

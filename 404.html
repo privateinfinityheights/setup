@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Infinity Heights · Accès privé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 0,#1b3360,#0f1f3d 60%);font:400 15px/1.5 Manrope,system-ui,sans-serif;color:#fff;padding:20px}
+.box{width:100%;max-width:400px;text-align:center}
+.logo{font:400 34px Marcellus,serif;letter-spacing:.18em}.logo span{color:#c9a24b}
+.sub{color:#c9a24b;font-weight:700;letter-spacing:.2em;font-size:11px;text-transform:uppercase;margin:6px 0 34px}
+form{background:rgba(255,255,255,.06);border:1px solid rgba(201,162,75,.45);border-radius:18px;padding:26px 24px;text-align:left}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:8px;color:#dfe4ee}
+input[type=password]{width:100%;padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(15,31,61,.6);color:#fff;font-size:16px;outline:none}
+input[type=password]:focus{border-color:#c9a24b}
+.rem{display:flex;gap:8px;align-items:center;margin:14px 0 18px;font-size:13px;color:#c8cfdc}
+button{width:100%;padding:13px;border-radius:999px;border:0;background:#c9a24b;color:#0f1f3d;font-weight:700;font-size:15px;cursor:pointer}
+button:disabled{opacity:.6}
+.err{color:#ffb4a8;font-size:13px;margin-top:12px;min-height:1em}
+.foot{margin-top:22px;font-size:12px;color:#8c97ad}
+.wait{font:400 22px Marcellus,serif;color:#dfe4ee}
+</style><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0f1f3d"></head>
+<body><div class="box" id="box"><div class="wait">Chargement…</div></div>
+<script>
+(()=>{
+const USERS=[{"s": "dx+sj3QqddTYeLXuvXL1BQ==", "w": "oPJWmJxCoGpK5dWzvxYvglApm5kIJ+Rt1RQVjOe+w/ecfWkCurIW1dbHVIVSH1BUERtsTEd35JYjiCSP"}, {"s": "ch7smypYdAo0/7kS3mZwZg==", "w": "Zh+AUrLpDmqUfoUIU02HwsxGuzHVb1Xd70V4hudgodQngNcodZ3lhkSnzF6FOCW4/0OJxbYbNoGifs8+"}, {"s": "x5udpvZPspetRGLhiNTDRQ==", "w": "gsRLSF+jKLsV6rRQRt0ykBKHY59/89FBTBg1K/u23y8Dkf4DGRkfK2bKdkX5GMGAssUlOHfjG/iVM3c2"}],IT=250000,MAN='WEnlEU+Cmvh59EL5sTB+AvrzkK7RJyJZAiIK1AEJeoj//sw2fURnj9POygI/8IourP/pvv8bptTr+Xb6zZ+XdAKN+bRgo0BZQksTGykTr9tzZ/t9bmKVabX/qyd6qcF67qFj5SUCNxs2KQKBAcbAJfAb22hvM5F5AlqKaPkcyWUScUSHdf1+gBGXaqBuiovFLD2FnX6GZiFI5E+K2+ujCQ8y4nc/AT2Bj23ha5zfvXCaXf3Z67+QPnURph+wYi2tycyLGcNtW6JZVokjcZWvnGcE2Bud6n+AoBlX1EPJ6+BaonvLcLGRyDWvNbK4FqALVxKt4iINs2Dp2b7oFreXEd2n+yIZ6bcwe7Te1PdXXDhaoZP3Zyf+MkJzwp4xat5Gh31ktAQUkcnC3qvF+oAH3jgM5u2N2QnoBR/RkAM6ACpyWQiOWaJBSBbMwtW3FTIVc66xst3wKKP2+lNl1D37xm196DuBwBx9xtQW94+0LTNEhQ96n/MFjxS6WhfnFY4Uv+sLJJFWvNz563hy84nXyupzT/plbexLJb6THNF4n3daM3Yqtxa7PeoF8ekSuDoSOOUVCpYvu5U=';
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const box=document.getElementById('box');
+function store(){try{const e=+localStorage.getItem('ih_e')||0;if(localStorage.getItem('ih_k')&&e&&Date.now()>e){localStorage.removeItem('ih_k');localStorage.removeItem('ih_e')}return localStorage.getItem('ih_k')||sessionStorage.getItem('ih_k')}catch(e){return null}}
+async function keyFromPw(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+ for(const u of USERS){const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:b64(u.s),iterations:IT,hash:'SHA-256'},base,256);
+  const kek=await crypto.subtle.importKey('raw',bits,'AES-GCM',false,['decrypt']);const w=b64(u.w);
+  try{return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:w.slice(0,12)},kek,w.slice(12)))}catch(e){}}
+ throw new Error('pw')}
+async function aes(raw){return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])}
+async function dec(k,buf,iv){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv},k,buf))}
+async function manifest(k){return JSON.parse(new TextDecoder().decode(await dec(k,b64(MAN),new Uint8Array(12))))}
+async function show(raw){
+ const k=await aes(raw);const names=await manifest(k);
+ const p=new URLSearchParams(location.search).get('p')||'home';const fn=names[p]||names.home;
+ box.innerHTML='<div class="wait">Chargement…</div>';
+ const ac=new AbortController();const to=setTimeout(()=>ac.abort(),30000);let r;try{r=await fetch(fn+'.bin',{signal:ac.signal,cache:'no-cache'})}catch(e){throw new Error('Connexion trop lente ou coupée, réessaie.')}finally{clearTimeout(to)}if(!r.ok)throw new Error('Fichiers du site introuvables (fichiers .bin manquants ou en cours de mise en ligne). Réessaie dans 2 minutes.');const b=new Uint8Array(await r.arrayBuffer());
+ const html=new TextDecoder().decode(await dec(k,b.slice(12),b.slice(0,12)));
+ document.open();document.write(html);document.close();
+ if(location.hash){setTimeout(()=>{const e=document.getElementById(location.hash.slice(1));e&&e.scrollIntoView()},300)}
+}
+function login(msg){
+ box.innerHTML=`<div class="logo">INFINITY <span>HEIGHTS</span></div><div class="sub">Nosy Be · Accès privé</div>
+ <form id="f"><label for="pw">Mot de passe</label><input type="password" id="pw" autocomplete="current-password" required autofocus>
+ <label class="rem"><input type="checkbox" id="rem"> Rester connecté 7 jours sur cet appareil</label><button id="go">Entrer</button><div class="err" id="err">${msg||''}</div></form>
+ <div class="foot">Document confidentiel, réservé aux personnes invitées.</div>`;
+ document.getElementById('f').onsubmit=async e=>{e.preventDefault();const go=document.getElementById('go');go.disabled=true;go.textContent='Vérification…';
+  try{const raw=await keyFromPw(document.getElementById('pw').value);await manifest(await aes(raw));
+   const s=btoa(String.fromCharCode(...raw));try{if(document.getElementById('rem').checked){localStorage.setItem('ih_k',s);localStorage.setItem('ih_e',Date.now()+7*864e5)}else sessionStorage.setItem('ih_k',s)}catch(_){}
+   await show(raw)}
+  catch(err){login(err&&err.message&&err.message!=='pw'?err.message:'Mot de passe incorrect.')}}
+}
+(async()=>{if(!window.crypto||!crypto.subtle){box.innerHTML='<div class="wait">Ouvrez cette page en https pour y accéder.</div>';return}
+ const s=store();if(s){try{await show(b64(s));return}catch(e){if(e&&e.message&&e.message.length>20){login(e.message);}else{login('Nouvelle version du site : reconnecte-toi.');}try{localStorage.removeItem('ih_k');localStorage.removeItem('ih_e');sessionStorage.removeItem('ih_k')}catch(_){}return}}login()})();
+
+})();
+</script></body></html>
